@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Tetris</h1>
+    <div class="game-container">
+        <div id="game-board-container">
+            <div id="game-board"></div>
+            <div id="pause-overlay" class="hidden"><h2>Paused</h2></div>
+        </div>
+        <div class="game-info">
+            <h2>Score: <span id="score">0</span></h2>
+            <h3>Next:</h3>
+            <div id="next-piece-board"></div>
+            <div id="game-over" class="hidden">
+                <h2>Game Over</h2>
+                <button id="restart-button">Restart</button>
+            </div>
+            <div class="controls">
+                <h4>Controls:</h4>
+                <p>Arrows: Move</p>
+                <p>Up Arrow: Rotate</p>
+                <p>Space: Hard Drop</p>
+                <p>P: Pause</p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

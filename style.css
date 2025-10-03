@@ -1,0 +1,140 @@
+body {
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+}
+
+.shake {
+    animation: shake 0.2s ease-in-out;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+.game-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+#game-board-container {
+    position: relative; /* For positioning the pause overlay */
+}
+
+#game-board {
+    display: grid;
+    grid-template-columns: repeat(10, 30px);
+    grid-template-rows: repeat(20, 30px);
+    background-color: #333;
+    border: 5px solid #555;
+    width: 300px;
+    height: 600px;
+}
+
+#next-piece-board {
+    display: grid;
+    grid-template-columns: repeat(4, 20px);
+    grid-template-rows: repeat(4, 20px);
+    background-color: #333;
+    border: 2px solid #555;
+    width: 80px;
+    height: 80px;
+    margin-top: 10px;
+}
+
+.cell, .next-cell {
+    width: 100%;
+    height: 100%;
+    background-color: #444; /* Empty cell color */
+    border: 1px solid #3a3a3a;
+    box-sizing: border-box;
+}
+
+.tetromino {
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+.I { background-color: #00f0f0; }
+.J { background-color: #0000f0; }
+.L { background-color: #f0a000; }
+.O { background-color: #f0f000; }
+.S { background-color: #00f000; }
+.T { background-color: #a000f0; }
+.Z { background-color: #f00000; }
+
+.game-info {
+    width: 200px;
+}
+
+.controls {
+    margin-top: 30px;
+    background-color: #222;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.controls h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.controls p {
+    margin: 5px 0;
+    font-size: 0.9em;
+}
+
+#game-over, #pause-overlay {
+    text-align: center;
+    padding: 20px;
+    background-color: rgba(34, 34, 34, 0.8);
+    border-radius: 10px;
+}
+
+#game-over {
+    margin-top: 20px;
+}
+
+#pause-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#game-over.hidden, #pause-overlay.hidden {
+    display: none;
+}
+
+#restart-button {
+    background-color: #f0a000;
+    color: #1a1a1a;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1em;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#restart-button:hover {
+    background-color: #ffc107;
+}
